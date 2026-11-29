@@ -275,6 +275,12 @@ if AI_DEV_COURSE.exists():
     for bad in ("מדיניות הקורס (מתוך קבצי התרגילים)", "לאישור"):
         if bad in course_text:
             error(f"Regression: COURSE.md contains '{bad}' again (contradicts exercises.md or isn't for outside users)")
+# Exercise files must not send the learner to a mentor (the course is also used outside TovTech; exercises.md / stuck.md replace it)
+for ex_file in sorted((ROOT / "courses").rglob("*_exercises.md")):
+    ex_text = ex_file.read_text(encoding="utf-8")
+    for bad in ("פנו למדריך", "קראו למדריך"):
+        if bad in ex_text:
+            error(f"Regression: {ex_file.name} tells the learner '{bad}' (use the paid-resources rules or נתקעתי instead)")
 if exercises_rules.exists():
     for line in exercises_rules.read_text(encoding="utf-8").splitlines():
         if line.startswith("- [n]") and "## תרגיל" in line:
