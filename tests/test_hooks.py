@@ -36,7 +36,16 @@ def check(name, ok, detail=""):
 # ---- detect-stuck.ps1 ----
 for text, want in [("לא הבנתי את השקף על טוקנים", True), ("הקוד לא עובד, יש שגיאה", True), ("אני לא מבינה למה", True),
                    ("נתקעתי בתרגיל 2", True), ("it doesn't work", True), ("I'm stuck on the exercise", True),
-                   ("continue", False), ("/learn 2.4", False), ("מה זה API?", False), ("המערכת עובדת מצוין", False)]:
+                   ("continue", False), ("/learn 2.4", False), ("מה זה API?", False), ("המערכת עובדת מצוין", False),
+                   # error words inside pasted output don't count; the learner's own words still do
+                   ('Traceback (most recent call last):\n  File "app.py", line 3, in <module>\nValueError: bad value', False),
+                   ("הנה הפלט:\n```\nError: connection refused\n```", False),
+                   ("npm ERR! code ERESOLVE\nnpm ERR! could not resolve", False),
+                   ("INFO: server started\nERROR: database is locked", False),
+                   ("נתקעתי, זה מה שיוצא:\n```\nTypeError: x is undefined\n```", True),
+                   ("I get an error when I run it:\n```\nKeyError: 'name'\n```", True),
+                   ("Error every time I run the app", True),
+                   ("יש לי שגיאה כשאני מריצה:\n    raise ValueError('x')", True)]:
     code, out = run("detect-stuck.ps1", {"hook_event_name": "UserPromptSubmit", "prompt": text})
     ctx = out["hookSpecificOutput"]["additionalContext"] if out else ""
     check(f"stuck: {text!r} -> {want}", code == 0 and (out is not None) == want and (not want or "stuck.md" in ctx), out)
