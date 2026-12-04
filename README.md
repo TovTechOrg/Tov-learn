@@ -10,7 +10,18 @@
 [![Built for Claude Code](https://img.shields.io/badge/Built%20for-Claude%20Code-blueviolet)](https://claude.ai/code)
 [![Spaced Repetition](https://img.shields.io/badge/Learning-Spaced%20Repetition-green)](https://en.wikipedia.org/wiki/Spaced_repetition)
 
-Interactive AI tutor, built as a Claude Code skill.
+**Learn AI development inside Claude Code, the tool you're learning to use — with a tutor that teaches, quizzes, and remembers what you've covered.**
+
+Most AI courses are videos you watch once and forget. Tov-learn is an interactive tutor that runs as a Claude Code skill: it teaches each lesson as a conversation, ties every concept to your own project, and uses spaced repetition to bring lessons back right before you'd forget them.
+
+- 🎓 **Interactive lessons** — the tutor asks what you already know, then teaches section by section and checks your understanding before moving on
+- 🧩 **Uses your own code as the example** — scans your project and builds an architecture map, so concepts land on real work, not toy samples
+- 🔁 **Spaced repetition** — quiz scores set your next review date (2 / 13 / 34 / 89 days)
+- 🧭 **Smart resume** — type `/learn` and it tells you what's overdue, what's in progress, and what's next
+- 📊 **Progress dashboard** — one command generates an HTML view of every lesson, score, and due review
+- 🗣️ **Hebrew or English, with optional voice** — pick a session language and read-aloud TTS
+
+Ships with the **AI Dev** course (Claude Code, Claude API, agents, MCP). Anyone can add lessons or whole courses — see [Contributing](#contributing).
 
 > Built and maintained by [TovTech](https://tovtech.org)
 
@@ -210,6 +221,12 @@ CLAUDE.md                   ← architecture overview for contributors
 2. Add a row to the modules table in `CLAUDE.md`
 3. Add a routing entry in `learn.md` (Step 2 — Route table)
 4. Update the global install command in `setup.md`
+
+---
+
+## Contributing
+
+Contributions are welcome — new lessons, whole courses, skill-module improvements, and bug fixes. Lesson scripts are plain text files, so you don't need to write code to add content. See [CONTRIBUTING.md](CONTRIBUTING.md) for the lesson format and workflow, and open an issue before larger changes so we can align.
 
 ---
 
